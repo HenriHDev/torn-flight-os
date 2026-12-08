@@ -52,13 +52,32 @@ enum FlightCalculator {
         }
     }
 
-    /// Greedy "best load": the highest profit-per-item items first, up to capacity.
+    /// Greedy "best load": fill every slot with the highest profit-per-item item
+    /// — the way real runs work (e.g. 5x XANAX). When nothing turns a profit,
+    /// show the distinct top items so the losses stay visible.
     static func bestLoad(for country: CountryCatalog, market: [String: TornItem], feePercent: Double, capacity: Int) -> [ItemProfit] {
         let table = profitTable(for: country, market: market, feePercent: feePercent)
         let sorted = table.sorted { a, b in
             (a.profitEach(feePercent: feePercent) ?? -1) > (b.profitEach(feePercent: feePercent) ?? -1)
         }
-        return Array(sorted.prefix(max(1, capacity)))
+        let slots = max(1, capacity)
+        if let best = sorted.first, (best.profitEach(feePercent: feePercent) ?? 0) > 0 {
+            return Array(repeating: best, count: slots)
+        }
+        return Array(sorted.prefix(slots))
+    }
+
+    /// Group a slot-level load into "N x ITEM" display lines.
+    static func groupedLoad(_ load: [ItemProfit]) -> [(item: ItemProfit, units: Int)] {
+        var result: [(item: ItemProfit, units: Int)] = []
+        for p in load {
+            if let last = result.last, last.item.item.name == p.item.name {
+                result[result.count - 1].units += 1
+            } else {
+                result.append((item: p, units: 1))
+            }
+        }
+        return result
     }
 
     static func rankCountries(catalog: [CountryCatalog], market: [String: TornItem], settings: AppSettings) -> [CountryRank] {

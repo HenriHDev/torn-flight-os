@@ -113,6 +113,15 @@ struct SettingsView: View {
 
                 Section {
                     HStack {
+                        Text("ITEMS IN CATALOG")
+                            .font(.mono(11))
+                            .foregroundStyle(Color.mxGreen)
+                        Spacer()
+                        Text("\(state.catalog.reduce(0) { $0 + $1.items.count }) ITEMS · \(state.catalog.count) COUNTRIES")
+                            .font(.mono(9))
+                            .foregroundStyle(Color.mxGreenDim)
+                    }
+                    HStack {
                         Text("MARKET PRICES")
                             .font(.mono(11))
                             .foregroundStyle(Color.mxGreen)

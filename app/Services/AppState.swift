@@ -84,21 +84,22 @@ final class AppState: ObservableObject {
     func authenticate() {
         let context = LAContext()
         authContext = context // keep alive until the reply fires
-        var error: NSError?
-        if context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error) {
+        var evalError: NSError?
+        if context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &evalError) {
             lockStatus = "SCANNING FACE..."
-            context.evaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, localizedReason: "Unlock FlightOS with Face ID") { [weak self] success, _ in
+            context.evaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, localizedReason: "Unlock FlightOS with Face ID") { [weak self] success, authError in
                 Task { @MainActor in
                     self?.authContext = nil
                     if success {
                         self?.isLocked = false
                     } else {
-                        self?.lockStatus = "SCAN FAILED — TAP TO RETRY"
+                        self?.lockStatus = Self.biometricMessage(authError) + " — TAP TO RETRY"
                     }
                 }
             }
         } else {
-            // No Face ID / Touch ID on this device — fall back to passcode.
+            // Biometrics unavailable — say exactly why, then fall back.
+            lockStatus = Self.biometricMessage(evalError) + " — USING PASSCODE"
             authenticateWithPasscode()
         }
     }
@@ -125,6 +126,26 @@ final class AppState: ObservableObject {
         }
     }
 
+    /// Translate LAError codes into plain Matrix-speak so the lock screen
+    /// always tells the user what is really going on.
+    private static func biometricMessage(_ error: Error?) -> String {
+        guard let laError = error as? LAError else { return "BIOMETRICS UNAVAILABLE" }
+        switch laError.code {
+        case .biometryNotEnrolled:
+            return "FACE ID NOT SET UP — ENROLL IN IOS SETTINGS"
+        case .biometryLockout:
+            return "FACE ID LOCKED OUT (TOO MANY TRIES)"
+        case .biometryNotAvailable:
+            return "NO FACE ID ON THIS DEVICE"
+        case .passcodeNotSet:
+            return "NO DEVICE PASSCODE SET IN IOS"
+        case .userCancel, .appCancel, .systemCancel:
+            return "SCAN CANCELLED"
+        default:
+            return "BIOMETRIC SCAN FAILED (CHECK IOS: FACE ID & PASSCODE)"
+        }
+    }
+
     func lock() {
         if settings.appLockEnabled {
             isLocked = true
@@ -134,18 +155,57 @@ final class AppState: ObservableObject {
 
     // MARK: - Catalog
 
+    private var seedMarkerURL: URL { documentsURL.appendingPathComponent("catalog_seed.txt") }
+
     private func loadCatalog() {
-        if let data = try? Data(contentsOf: catalogURL),
-           let file = try? JSONDecoder().decode(CatalogFile.self, from: data),
-           !file.countries.isEmpty {
-            catalog = file.countries
+        let saved: CatalogFile? = (try? Data(contentsOf: catalogURL)).flatMap { data in
+            try? JSONDecoder().decode(CatalogFile.self, from: data)
+        }
+        let starter: CatalogFile? = Bundle.main.url(forResource: "starter_catalog", withExtension: "json")
+            .flatMap { try? Data(contentsOf: $0) }
+            .flatMap { data in try? JSONDecoder().decode(CatalogFile.self, from: data) }
+
+        if let saved, !saved.countries.isEmpty, let starter {
+            let savedTotal = saved.countries.reduce(0) { $0 + $1.items.count }
+            let starterTotal = starter.countries.reduce(0) { $0 + $1.items.count }
+            let marker = (try? String(contentsOf: seedMarkerURL, encoding: .utf8))?
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+            let untouched = (marker != nil && marker == String(savedTotal))
+                || (marker == nil && savedTotal * 2 < starterTotal)
+            if starterTotal > savedTotal, untouched {
+                // Auto-upgrade a stale catalog (e.g. 21 -> 222 items) while
+                // preserving edited buy prices and custom items.
+                var upgraded = starter.countries
+                for ci in upgraded.indices {
+                    guard let old = saved.countries.first(where: { $0.country == upgraded[ci].country }) else { continue }
+                    for ii in upgraded[ci].items.indices {
+                        if let match = old.items.first(where: { $0.name == upgraded[ci].items[ii].name }) {
+                            upgraded[ci].items[ii].buyPrice = match.buyPrice ?? upgraded[ci].items[ii].buyPrice
+                            upgraded[ci].items[ii].type = match.type
+                        }
+                    }
+                    let extras = old.items.filter { oldItem in
+                        oldItem.isCustom && !upgraded[ci].items.contains { $0.name == oldItem.name }
+                    }
+                    upgraded[ci].items.append(contentsOf: extras)
+                }
+                catalog = upgraded
+                saveCatalog()
+                try? String(starterTotal).write(to: seedMarkerURL, atomically: true, encoding: .utf8)
+                return
+            }
+            catalog = saved.countries
             return
         }
-        if let url = Bundle.main.url(forResource: "starter_catalog", withExtension: "json"),
-           let data = try? Data(contentsOf: url),
-           let file = try? JSONDecoder().decode(CatalogFile.self, from: data) {
-            catalog = file.countries
+        if let saved, !saved.countries.isEmpty {
+            catalog = saved.countries
+            return
+        }
+        if let starter {
+            catalog = starter.countries
             saveCatalog()
+            try? String(starter.countries.reduce(0) { $0 + $1.items.count })
+                .write(to: seedMarkerURL, atomically: true, encoding: .utf8)
         }
     }
 
@@ -155,7 +215,14 @@ final class AppState: ObservableObject {
 
     func resetCatalog() {
         try? FileManager.default.removeItem(at: catalogURL)
+        try? FileManager.default.removeItem(at: seedMarkerURL)
         loadCatalog()
+        let items = catalog.reduce(0) { $0 + $1.items.count }
+        if items >= 100 {
+            errorMessage = "CATALOG RESET :: \(items) ITEMS ACROSS \(catalog.count) COUNTRIES LOADED."
+        } else {
+            errorMessage = "CATALOG RESET :: ONLY \(items) ITEMS LOADED — THIS BUILD HAS AN OLD CATALOG BAKED IN. INSTALL THE LATEST IPA (222 ITEMS), THEN RESET AGAIN."
+        }
     }
 
     func addItem(country: String, name: String, type: String, buyPrice: Int?) {
@@ -217,15 +284,19 @@ final class AppState: ObservableObject {
             saveMarketCache()
             HistoryStore.shared.recordMarket(market, trackedNames: trackedItemNames)
         } catch {
-            self.errorMessage = Self.describe(error)
+            // A cancelled request (view teardown / tab switch) is not a failure.
+            if !Self.isCancellation(error) {
+                self.errorMessage = Self.describe(error)
+            }
         }
     }
 
     // MARK: - Account refresh
 
-    func refresh() async {
+    /// `silent: true` = background auto-refresh — never nag the user with alerts.
+    func refresh(silent: Bool = false) async {
         guard let key = KeychainStore.load() else {
-            errorMessage = TornAPIError.notConfigured.errorDescription
+            if !silent { errorMessage = TornAPIError.notConfigured.errorDescription }
             return
         }
         isRefreshing = true
@@ -247,7 +318,9 @@ final class AppState: ObservableObject {
             }
             rescheduleDynamicReminders()
         } catch {
-            self.errorMessage = Self.describe(error)
+            if !silent && !Self.isCancellation(error) {
+                self.errorMessage = Self.describe(error)
+            }
         }
     }
 
@@ -265,6 +338,23 @@ final class AppState: ObservableObject {
         profile = nil
     }
 
+    /// One-tap connect used from the home screen and CONFIG: cleans the key,
+    /// stores it in the Keychain, tests it, and refreshes the dashboard.
+    func saveAndTestKey(_ rawKey: String) async {
+        let key = rawKey
+            .components(separatedBy: .whitespacesAndNewlines)
+            .joined()
+        guard !key.isEmpty else {
+            errorMessage = "Paste your Torn API key first (torn.com -> Preferences -> API). Your Torn password is never needed."
+            return
+        }
+        saveAPIKey(key)
+        await testKey(key)
+        if keyStatus?.contains("KEY OK") == true {
+            await refresh()
+        }
+    }
+
     func testKey(_ key: String) async {
         let client = TornAPIClient(apiKey: key)
         do {
@@ -280,6 +370,15 @@ final class AppState: ObservableObject {
         } catch {
             keyStatus = Self.describe(error)
         }
+    }
+
+    /// A cancelled request (tab switch, view teardown, app backgrounding) is
+    /// never a real failure — never surface it to the user.
+    private static func isCancellation(_ error: Error) -> Bool {
+        if error is CancellationError { return true }
+        if let urlError = error as? URLError { return urlError.code == .cancelled }
+        let nsError = error as NSError
+        return nsError.domain == NSURLErrorDomain && nsError.code == NSURLErrorCancelled
     }
 
     private static func describe(_ error: Error) -> String {

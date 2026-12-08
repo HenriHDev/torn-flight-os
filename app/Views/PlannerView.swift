@@ -119,6 +119,10 @@ struct CountryDetailView: View {
 
     private var table: [ItemProfit] {
         FlightCalculator.profitTable(for: country, market: state.market, feePercent: state.settings.marketFeePercent)
+            .sorted { a, b in
+                (a.profitEach(feePercent: state.settings.marketFeePercent) ?? -1)
+                    > (b.profitEach(feePercent: state.settings.marketFeePercent) ?? -1)
+            }
     }
 
     private var bestLoad: [ItemProfit] {
@@ -146,8 +150,8 @@ struct CountryDetailView: View {
 
                 MatrixCard {
                     TerminalHeader(text: "suggested load // \(state.settings.capacity) items")
-                    ForEach(bestLoad) { p in
-                        profitRow(p)
+                    ForEach(Array(FlightCalculator.groupedLoad(bestLoad).enumerated()), id: \.offset) { _, line in
+                        profitRow(line.item, units: line.units)
                     }
                     Divider().overlay(Color.mxFaint)
                     HStack {
@@ -213,10 +217,10 @@ struct CountryDetailView: View {
         }
     }
 
-    private func profitRow(_ p: ItemProfit) -> some View {
+    private func profitRow(_ p: ItemProfit, units: Int = 1) -> some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
-                Text(p.item.name.uppercased())
+                Text(units > 1 ? "\(units)× \(p.item.name.uppercased())" : p.item.name.uppercased())
                     .font(.mono(11, .bold))
                     .foregroundStyle(Color.mxGreen)
                 Text("\(p.item.type.uppercased())\(p.item.buyPrice == nil ? " · TAP TO SET BUY PRICE" : "")")
@@ -226,9 +230,14 @@ struct CountryDetailView: View {
             Spacer()
             VStack(alignment: .trailing, spacing: 2) {
                 if let profit = p.profitEach(feePercent: state.settings.marketFeePercent) {
-                    Text((profit >= 0 ? "+ " : "- ") + formatMoney(abs(profit)))
+                    Text((profit >= 0 ? "+ " : "- ") + formatMoney(abs(profit) * Double(units)))
                         .font(.mono(11, .bold))
                         .foregroundStyle(profit > 0 ? Color.mxGreen : Color.mxDanger)
+                    if units > 1 {
+                        Text("\(formatMoney(abs(profit))) EA")
+                            .font(.mono(8))
+                            .foregroundStyle(Color.mxGreenDim)
+                    }
                 } else {
                     Text("SET PRICE")
                         .font(.mono(9, .bold))
@@ -258,8 +267,9 @@ struct TripPlannerSheet: View {
     }
 
     private var plannedItems: [String] {
-        FlightCalculator.bestLoad(for: country, market: state.market, feePercent: state.settings.marketFeePercent, capacity: state.settings.capacity)
-            .map { $0.item.name }
+        FlightCalculator.groupedLoad(
+            FlightCalculator.bestLoad(for: country, market: state.market, feePercent: state.settings.marketFeePercent, capacity: state.settings.capacity)
+        ).map { "\($0.units)× \($0.item.item.name)" }
     }
 
     var body: some View {

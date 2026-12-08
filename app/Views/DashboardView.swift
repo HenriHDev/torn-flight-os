@@ -2,14 +2,15 @@ import SwiftUI
 
 struct DashboardView: View {
     @EnvironmentObject var state: AppState
+    @State private var keyDraft = ""
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 14) {
                     header
-                    if !state.hasAPIKey {
-                        setupCard
+                    if state.profile == nil {
+                        connectCard
                     }
                     if let p = state.profile {
                         if p.isTraveling, let travel = p.travel {
@@ -19,17 +20,6 @@ struct DashboardView: View {
                         }
                         barsCard(p)
                         tilesCard(p)
-                    } else if state.hasAPIKey {
-                        MatrixCard {
-                            Text("NO PROFILE DATA — PULLING FROM TORN API...")
-                                .font(.mono(11))
-                                .foregroundStyle(Color.mxGreenDim)
-                            Button("> REFRESH NOW") {
-                                Task { await state.refresh() }
-                            }
-                            .font(.mono(13, .bold))
-                            .foregroundStyle(Color.mxGreen)
-                        }
                     }
                     alertsCard
                     topPickCard
@@ -48,10 +38,10 @@ struct DashboardView: View {
                 }
             }
             .task {
-                await state.refresh()
+                await state.refresh(silent: true)
                 while !Task.isCancelled {
                     try? await Task.sleep(nanoseconds: 90_000_000_000)
-                    await state.refresh()
+                    await state.refresh(silent: true)
                 }
             }
         }
@@ -71,12 +61,39 @@ struct DashboardView: View {
         }
     }
 
-    private var setupCard: some View {
+    /// Torn login, right here on the home screen. API key only — NEVER a password.
+    private var connectCard: some View {
         MatrixCard {
-            TerminalHeader(text: "setup required")
-            Text("ADD YOUR TORN API KEY IN CONFIG TO BRING THE CONSOLE ONLINE.")
-                .font(.mono(11))
+            TerminalHeader(text: state.hasAPIKey ? "connection trouble // re-enter key" : "connect to torn")
+            Text("PASTE YOUR TORN API KEY BELOW.\nGET IT AT TORN.COM -> PREFERENCES -> API.\nYOUR TORN PASSWORD IS NEVER NEEDED.")
+                .font(.mono(9))
                 .foregroundStyle(Color.mxGreenDim)
+            SecureField("16-CHARACTER API KEY", text: $keyDraft)
+                .autocorrectionDisabled()
+                .textInputAutocapitalization(.never)
+                .foregroundStyle(Color.mxGreen)
+                .padding(10)
+                .background(Color.black, in: RoundedRectangle(cornerRadius: 6))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 6)
+                        .stroke(Color.mxFaint, lineWidth: 1)
+                )
+            Button {
+                Task { await state.saveAndTestKey(keyDraft) }
+            } label: {
+                Text("> SAVE & TEST KEY")
+                    .font(.mono(13, .bold))
+                    .foregroundStyle(Color.black)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 10)
+                    .background(Color.mxGreen, in: RoundedRectangle(cornerRadius: 6))
+            }
+            .glow(0.5)
+            if let status = state.keyStatus {
+                Text(status)
+                    .font(.mono(9))
+                    .foregroundStyle(status.contains("KEY OK") ? Color.mxGreen : Color.mxDanger)
+            }
         }
     }
 
@@ -213,7 +230,9 @@ struct DashboardView: View {
                     StatTile(title: "Per hour", value: formatMoney(best.profitPerHour))
                     StatTile(title: "One way", value: formatDuration(minutes: best.oneWayMin))
                 }
-                Text("LOAD: " + (best.load.map { $0.item.name }.joined(separator: ", ")).uppercased())
+                Text("LOAD: " + FlightCalculator.groupedLoad(best.load)
+                    .map { "\($0.units)× \($0.item.item.name.uppercased())" }
+                    .joined(separator: ", "))
                     .font(.mono(9))
                     .foregroundStyle(Color.mxGreenDim)
             }
