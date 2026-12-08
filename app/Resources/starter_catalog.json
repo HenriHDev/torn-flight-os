@@ -1,0 +1,115 @@
+{
+  "countries": [
+    {
+      "country": "Mexico",
+      "city": "Ciudad Juarez",
+      "baseMinutes": 24,
+      "ticketCost": 6500,
+      "items": [
+        { "name": "Jaguar Plushie", "type": "Plushie", "buyPrice": 10000 },
+        { "name": "Dahlia", "type": "Flower", "buyPrice": 300 }
+      ]
+    },
+    {
+      "country": "Cayman Islands",
+      "city": "George Town",
+      "baseMinutes": 33,
+      "ticketCost": 10000,
+      "items": [
+        { "name": "Stingray Plushie", "type": "Plushie", "buyPrice": 400 },
+        { "name": "Banana Orchid", "type": "Flower", "buyPrice": 4000 }
+      ]
+    },
+    {
+      "country": "Canada",
+      "city": "Toronto",
+      "baseMinutes": 39,
+      "ticketCost": 9000,
+      "items": [
+        { "name": "Wolverine Plushie", "type": "Plushie", "buyPrice": 30 },
+        { "name": "Crocus", "type": "Flower", "buyPrice": 600 }
+      ]
+    },
+    {
+      "country": "Hawaii",
+      "city": "Honolulu",
+      "baseMinutes": 127,
+      "ticketCost": 11000,
+      "items": [
+        { "name": "Orchid", "type": "Flower", "buyPrice": 700 }
+      ]
+    },
+    {
+      "country": "United Kingdom",
+      "city": "London",
+      "baseMinutes": 151,
+      "ticketCost": 18000,
+      "items": [
+        { "name": "Nessie Plushie", "type": "Plushie", "buyPrice": 200 },
+        { "name": "Red Fox Plushie", "type": "Plushie", "buyPrice": 1000 },
+        { "name": "Heather", "type": "Flower", "buyPrice": 5000 }
+      ]
+    },
+    {
+      "country": "Argentina",
+      "city": "Buenos Aires",
+      "baseMinutes": 158,
+      "ticketCost": 21000,
+      "items": [
+        { "name": "Monkey Plushie", "type": "Plushie", "buyPrice": 400 },
+        { "name": "Ceibo Flower", "type": "Flower", "buyPrice": 500 }
+      ]
+    },
+    {
+      "country": "Switzerland",
+      "city": "Zurich",
+      "baseMinutes": 166,
+      "ticketCost": 27000,
+      "items": [
+        { "name": "Chamois Plushie", "type": "Plushie", "buyPrice": 400 },
+        { "name": "Edelweiss", "type": "Flower", "buyPrice": 900 }
+      ]
+    },
+    {
+      "country": "Japan",
+      "city": "Tokyo",
+      "baseMinutes": 213,
+      "ticketCost": 32000,
+      "items": [
+        { "name": "Cherry Blossom", "type": "Flower", "buyPrice": 500 },
+        { "name": "Xanax", "type": "Drug", "buyPrice": null }
+      ]
+    },
+    {
+      "country": "China",
+      "city": "Beijing",
+      "baseMinutes": 229,
+      "ticketCost": 35000,
+      "items": [
+        { "name": "Panda Plushie", "type": "Plushie", "buyPrice": 400 },
+        { "name": "Peony", "type": "Flower", "buyPrice": 5000 }
+      ]
+    },
+    {
+      "country": "United Arab Emirates",
+      "city": "Dubai",
+      "baseMinutes": 257,
+      "ticketCost": 32000,
+      "items": [
+        { "name": "Camel Plushie", "type": "Plushie", "buyPrice": 14000 },
+        { "name": "Tribulus Omanense", "type": "Flower", "buyPrice": 6000 }
+      ]
+    },
+    {
+      "country": "South Africa",
+      "city": "Johannesburg",
+      "baseMinutes": 282,
+      "ticketCost": 40000,
+      "items": [
+        { "name": "Lion Plushie", "type": "Plushie", "buyPrice": 400 },
+        { "name": "African Violet", "type": "Flower", "buyPrice": 2000 },
+        { "name": "Xanax", "type": "Drug", "buyPrice": null }
+      ]
+    }
+  ]
+}
