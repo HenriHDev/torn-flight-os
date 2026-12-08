@@ -8,8 +8,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.9"
-    MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "2.1"
+    CURRENT_PROJECT_VERSION: "2"
     CODE_SIGN_STYLE: Automatic
 
 targets:
@@ -23,8 +23,8 @@ targets:
       properties:
         CFBundleDisplayName: FlightOS
         NSFaceIDUsageDescription: "FlightOS uses Face ID to seal your Torn data — key, trips, reminders and history stay on this phone."
-        CFBundleShortVersionString: "1.0"
-        CFBundleVersion: "1"
+        CFBundleShortVersionString: "2.1"
+        CFBundleVersion: "2"
         UILaunchScreen: {}
         ITSAppUsesNonExemptEncryption: false
         UISupportedInterfaceOrientations:

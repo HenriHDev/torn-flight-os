@@ -7,7 +7,39 @@
       "ticketCost": 6500,
       "items": [
         { "name": "Jaguar Plushie", "type": "Plushie", "buyPrice": 10000 },
-        { "name": "Dahlia", "type": "Flower", "buyPrice": 300 }
+        { "name": "Dahlia", "type": "Flower", "buyPrice": 300 },
+        { "name": "Yucca Plant", "type": "Flower", "buyPrice": 20000 },
+        { "name": "Opium", "type": "Drug", "buyPrice": 20555 },
+        { "name": "Speed", "type": "Drug", "buyPrice": 2475 },
+        { "name": "Shrooms", "type": "Drug", "buyPrice": 2098 },
+        { "name": "Vicodin", "type": "Drug", "buyPrice": 2017 },
+        { "name": "Card Skimmer", "type": "Other", "buyPrice": 180 },
+        { "name": "Mayan Statue", "type": "Other", "buyPrice": 500 },
+        { "name": "Zip Ties", "type": "Other", "buyPrice": 20 },
+        { "name": "Crazy Straw", "type": "Other", "buyPrice": 20 },
+        { "name": "Bolt Cutters", "type": "Other", "buyPrice": 20 },
+        { "name": "Bottle of Tequila", "type": "Other", "buyPrice": 80 },
+        { "name": "Springfield 1911", "type": "Weapon", "buyPrice": 500 },
+        { "name": "Claymore Mine", "type": "Weapon", "buyPrice": 15000 },
+        { "name": "Flare Gun", "type": "Weapon", "buyPrice": 300 },
+        { "name": "Leather Bullwhip", "type": "Weapon", "buyPrice": 1500 },
+        { "name": "Axe", "type": "Weapon", "buyPrice": 4200 },
+        { "name": "Taser", "type": "Weapon", "buyPrice": 5500 },
+        { "name": "Ninja Claws", "type": "Weapon", "buyPrice": 8000 },
+        { "name": "AK-47", "type": "Weapon", "buyPrice": 15000 },
+        { "name": "Desert Eagle", "type": "Weapon", "buyPrice": 45000 },
+        { "name": "Heckler & Koch SL8", "type": "Weapon", "buyPrice": 45000 },
+        { "name": "Cobra Derringer", "type": "Weapon", "buyPrice": 70000 },
+        { "name": "Samurai Sword", "type": "Weapon", "buyPrice": 75000 },
+        { "name": "M249 SAW", "type": "Weapon", "buyPrice": 950000 },
+        { "name": "9mm Uzi", "type": "Weapon", "buyPrice": 1100000 },
+        { "name": "Minigun", "type": "Weapon", "buyPrice": 3000000 },
+        { "name": "ArmaLite M-15A4", "type": "Weapon", "buyPrice": 20000000 },
+        { "name": "Flak Jacket", "type": "Armor", "buyPrice": 7500 },
+        { "name": "Kevlar Gloves", "type": "Armor", "buyPrice": 400000 },
+        { "name": "Trench Coat", "type": "Armor", "buyPrice": 500000 },
+        { "name": "Outer Tactical Vest", "type": "Armor", "buyPrice": 1000000 },
+        { "name": "Obsidian Point", "type": "Artifact", "buyPrice": 126769 }
       ]
     },
     {
@@ -17,7 +49,23 @@
       "ticketCost": 10000,
       "items": [
         { "name": "Stingray Plushie", "type": "Plushie", "buyPrice": 400 },
-        { "name": "Banana Orchid", "type": "Flower", "buyPrice": 4000 }
+        { "name": "Banana Orchid", "type": "Flower", "buyPrice": 4000 },
+        { "name": "Trout", "type": "Other", "buyPrice": 20 },
+        { "name": "Nodding Turtle", "type": "Other", "buyPrice": 700 },
+        { "name": "Steel Drum", "type": "Other", "buyPrice": 1500 },
+        { "name": "Diving Gloves", "type": "Other", "buyPrice": 5000 },
+        { "name": "Bikini", "type": "Other", "buyPrice": 8000 },
+        { "name": "Speedo", "type": "Other", "buyPrice": 6000 },
+        { "name": "Flippers", "type": "Other", "buyPrice": 10000 },
+        { "name": "Snorkel", "type": "Other", "buyPrice": 20000 },
+        { "name": "Wetsuit", "type": "Other", "buyPrice": 30000 },
+        { "name": "Bearer Bond", "type": "Other", "buyPrice": 72220 },
+        { "name": "Speed", "type": "Drug", "buyPrice": 907 },
+        { "name": "Cannabis", "type": "Drug", "buyPrice": 10799 },
+        { "name": "Harpoon", "type": "Weapon", "buyPrice": 300000 },
+        { "name": "Tavor TAR-21", "type": "Weapon", "buyPrice": 495000 },
+        { "name": "Diamond Bladed Knife", "type": "Weapon", "buyPrice": 950000 },
+        { "name": "Naval Cutlass", "type": "Weapon", "buyPrice": 50000000 }
       ]
     },
     {
@@ -27,7 +75,25 @@
       "ticketCost": 9000,
       "items": [
         { "name": "Wolverine Plushie", "type": "Plushie", "buyPrice": 30 },
-        { "name": "Crocus", "type": "Flower", "buyPrice": 600 }
+        { "name": "Crocus", "type": "Flower", "buyPrice": 600 },
+        { "name": "Xanax", "type": "Drug", "buyPrice": 796571 },
+        { "name": "Insulin", "type": "Drug", "buyPrice": 2562 },
+        { "name": "PCP", "type": "Drug", "buyPrice": 2497 },
+        { "name": "Opium", "type": "Drug", "buyPrice": 23916 },
+        { "name": "Cannabis", "type": "Drug", "buyPrice": 7657 },
+        { "name": "Ketamine", "type": "Drug", "buyPrice": 57165 },
+        { "name": "Dog Treats", "type": "Other", "buyPrice": 20 },
+        { "name": "Hockey Stick", "type": "Other", "buyPrice": 400 },
+        { "name": "Aluminum Plate", "type": "Other", "buyPrice": 1200 },
+        { "name": "PVC Cards", "type": "Other", "buyPrice": 12500 },
+        { "name": "Bear Gall", "type": "Other", "buyPrice": 29570 },
+        { "name": "Fire Hydrant", "type": "Other", "buyPrice": 20000 },
+        { "name": "Ice Pick", "type": "Other", "buyPrice": 20000 },
+        { "name": "Mountie Hat", "type": "Other", "buyPrice": 30000 },
+        { "name": "Lorcin 380", "type": "Weapon", "buyPrice": 300 },
+        { "name": "Ithaca 37", "type": "Weapon", "buyPrice": 10000 },
+        { "name": "Safety Boots", "type": "Armor", "buyPrice": 77000 },
+        { "name": "Quartz Point", "type": "Artifact", "buyPrice": 158070 }
       ]
     },
     {
@@ -36,7 +102,23 @@
       "baseMinutes": 127,
       "ticketCost": 11000,
       "items": [
-        { "name": "Orchid", "type": "Flower", "buyPrice": 700 }
+        { "name": "Orchid", "type": "Flower", "buyPrice": 700 },
+        { "name": "Shark Fin", "type": "Other", "buyPrice": 20849 },
+        { "name": "Turtle Shell", "type": "Other", "buyPrice": 69300 },
+        { "name": "Pele Charm", "type": "Other", "buyPrice": 2000 },
+        { "name": "Small Suitcase", "type": "Other", "buyPrice": 2000000 },
+        { "name": "Medium Suitcase", "type": "Other", "buyPrice": 4000000 },
+        { "name": "Large Suitcase", "type": "Other", "buyPrice": 10000000 },
+        { "name": "Coconut Bra", "type": "Other", "buyPrice": 750000 },
+        { "name": "LSD", "type": "Drug", "buyPrice": 24228 },
+        { "name": "Cannabis", "type": "Drug", "buyPrice": 9984 },
+        { "name": "PCP", "type": "Drug", "buyPrice": 7367 },
+        { "name": "Speed", "type": "Drug", "buyPrice": 5420 },
+        { "name": "Taurus", "type": "Weapon", "buyPrice": 600 },
+        { "name": "Bushmaster Carbon 15", "type": "Weapon", "buyPrice": 15000 },
+        { "name": "HEG", "type": "Weapon", "buyPrice": 20000 },
+        { "name": "Type 98 Anti Tank", "type": "Weapon", "buyPrice": 25000000 },
+        { "name": "Basalt Point", "type": "Artifact", "buyPrice": 114406 }
       ]
     },
     {
@@ -47,7 +129,28 @@
       "items": [
         { "name": "Nessie Plushie", "type": "Plushie", "buyPrice": 200 },
         { "name": "Red Fox Plushie", "type": "Plushie", "buyPrice": 1000 },
-        { "name": "Heather", "type": "Flower", "buyPrice": 5000 }
+        { "name": "Heather", "type": "Flower", "buyPrice": 5000 },
+        { "name": "Xanax", "type": "Drug", "buyPrice": 816000 },
+        { "name": "Opium", "type": "Drug", "buyPrice": 21479 },
+        { "name": "Cannabis", "type": "Drug", "buyPrice": 10500 },
+        { "name": "Ketamine", "type": "Drug", "buyPrice": 55663 },
+        { "name": "Ecstasy", "type": "Drug", "buyPrice": 49157 },
+        { "name": "Frying Pan", "type": "Other", "buyPrice": 400 },
+        { "name": "Inkwell", "type": "Other", "buyPrice": 380 },
+        { "name": "Ship in a Bottle", "type": "Other", "buyPrice": 40000 },
+        { "name": "Tailors Dummy", "type": "Other", "buyPrice": 10000 },
+        { "name": "Model Space Ship", "type": "Other", "buyPrice": 17000 },
+        { "name": "Paper Weight", "type": "Other", "buyPrice": 1500 },
+        { "name": "Dart Board", "type": "Other", "buyPrice": 700 },
+        { "name": "Sextant", "type": "Other", "buyPrice": 25000 },
+        { "name": "Crossbow", "type": "Weapon", "buyPrice": 900 },
+        { "name": "Stick Grenade", "type": "Weapon", "buyPrice": 8000 },
+        { "name": "Grenade", "type": "Weapon", "buyPrice": 10000 },
+        { "name": "Cricket Bat", "type": "Weapon", "buyPrice": 15000 },
+        { "name": "Claymore Sword", "type": "Weapon", "buyPrice": 100000 },
+        { "name": "Enfield SA-80", "type": "Weapon", "buyPrice": 250000 },
+        { "name": "WWII Helmet", "type": "Armor", "buyPrice": 89500 },
+        { "name": "Chert Point", "type": "Artifact", "buyPrice": 117000 }
       ]
     },
     {
@@ -57,7 +160,20 @@
       "ticketCost": 21000,
       "items": [
         { "name": "Monkey Plushie", "type": "Plushie", "buyPrice": 400 },
-        { "name": "Ceibo Flower", "type": "Flower", "buyPrice": 500 }
+        { "name": "Ceibo Flower", "type": "Flower", "buyPrice": 500 },
+        { "name": "Meteorite Fragment", "type": "Artifact", "buyPrice": 425495 },
+        { "name": "Patagonian Fossil", "type": "Artifact", "buyPrice": 576780 },
+        { "name": "Chalcedony Point", "type": "Artifact", "buyPrice": 112184 },
+        { "name": "Tear Gas", "type": "Weapon", "buyPrice": 15000 },
+        { "name": "Throwing Knife", "type": "Weapon", "buyPrice": 35000 },
+        { "name": "Macana", "type": "Weapon", "buyPrice": 100000 },
+        { "name": "Flamethrower", "type": "Weapon", "buyPrice": 3000000 },
+        { "name": "Cannabis", "type": "Drug", "buyPrice": 11737 },
+        { "name": "Shrooms", "type": "Drug", "buyPrice": 4904 },
+        { "name": "Liquid Body Armor", "type": "Armor", "buyPrice": 7500000 },
+        { "name": "Lighter", "type": "Other", "buyPrice": 20 },
+        { "name": "Soccer Ball", "type": "Other", "buyPrice": 60 },
+        { "name": "Compass", "type": "Other", "buyPrice": 2500 }
       ]
     },
     {
@@ -67,7 +183,18 @@
       "ticketCost": 27000,
       "items": [
         { "name": "Chamois Plushie", "type": "Plushie", "buyPrice": 400 },
-        { "name": "Edelweiss", "type": "Flower", "buyPrice": 900 }
+        { "name": "Edelweiss", "type": "Flower", "buyPrice": 900 },
+        { "name": "Neumune Tablet", "type": "Drug", "buyPrice": 900000 },
+        { "name": "Ergotamine Ampoule", "type": "Drug", "buyPrice": 4624 },
+        { "name": "Ephedrine Powder", "type": "Drug", "buyPrice": 13135 },
+        { "name": "Shrooms", "type": "Drug", "buyPrice": 2683 },
+        { "name": "LSD", "type": "Drug", "buyPrice": 24453 },
+        { "name": "Safrole Oil", "type": "Other", "buyPrice": 5348 },
+        { "name": "Snowboard", "type": "Other", "buyPrice": 6000 },
+        { "name": "Jackhammer", "type": "Other", "buyPrice": 5000000 },
+        { "name": "Flash Grenade", "type": "Weapon", "buyPrice": 12000 },
+        { "name": "Swiss Army Knife", "type": "Weapon", "buyPrice": 2500 },
+        { "name": "SIG 552", "type": "Weapon", "buyPrice": 7500000 }
       ]
     },
     {
@@ -77,7 +204,32 @@
       "ticketCost": 32000,
       "items": [
         { "name": "Cherry Blossom", "type": "Flower", "buyPrice": 500 },
-        { "name": "Xanax", "type": "Drug", "buyPrice": null }
+        { "name": "Xanax", "type": "Drug", "buyPrice": 691346 },
+        { "name": "Cannabis", "type": "Drug", "buyPrice": 9447 },
+        { "name": "Ecstasy", "type": "Drug", "buyPrice": 41232 },
+        { "name": "Speed", "type": "Drug", "buyPrice": 6497 },
+        { "name": "Vicodin", "type": "Drug", "buyPrice": 5957 },
+        { "name": "Counterfeit Manga", "type": "Other", "buyPrice": 24886 },
+        { "name": "Hydrochloric Acid", "type": "Other", "buyPrice": 24500 },
+        { "name": "Bonded Latex", "type": "Other", "buyPrice": 220000 },
+        { "name": "Whale Meat", "type": "Other", "buyPrice": 2013 },
+        { "name": "Glow Stick", "type": "Other", "buyPrice": 20 },
+        { "name": "Chopsticks", "type": "Other", "buyPrice": 20 },
+        { "name": "Sumo Doll", "type": "Other", "buyPrice": 300 },
+        { "name": "Kabuki Mask", "type": "Other", "buyPrice": 10000 },
+        { "name": "Sensu", "type": "Other", "buyPrice": 500 },
+        { "name": "Bottle of Sake", "type": "Other", "buyPrice": 40 },
+        { "name": "Yakitori Lantern", "type": "Other", "buyPrice": 4500 },
+        { "name": "Maneki Neko", "type": "Other", "buyPrice": 50000 },
+        { "name": "Wooden Nunchakus", "type": "Weapon", "buyPrice": 5000 },
+        { "name": "Chain Whip", "type": "Weapon", "buyPrice": 2500 },
+        { "name": "Ninja Star", "type": "Weapon", "buyPrice": 500 },
+        { "name": "Sai", "type": "Weapon", "buyPrice": 1000 },
+        { "name": "Kama", "type": "Weapon", "buyPrice": 50000 },
+        { "name": "Kodachi", "type": "Weapon", "buyPrice": 95000 },
+        { "name": "BT MP9", "type": "Weapon", "buyPrice": 55000 },
+        { "name": "Metal Nunchakus", "type": "Weapon", "buyPrice": 400000 },
+        { "name": "Flexible Body Armor", "type": "Armor", "buyPrice": 15000000 }
       ]
     },
     {
@@ -87,7 +239,27 @@
       "ticketCost": 35000,
       "items": [
         { "name": "Panda Plushie", "type": "Plushie", "buyPrice": 400 },
-        { "name": "Peony", "type": "Flower", "buyPrice": 5000 }
+        { "name": "Peony", "type": "Flower", "buyPrice": 5000 },
+        { "name": "Opium", "type": "Drug", "buyPrice": 11226 },
+        { "name": "Ketamine", "type": "Drug", "buyPrice": 10568 },
+        { "name": "Speed", "type": "Drug", "buyPrice": 6171 },
+        { "name": "Jade Buddha", "type": "Other", "buyPrice": 12000 },
+        { "name": "Blank Casino Chips", "type": "Other", "buyPrice": 23137 },
+        { "name": "Fireworks", "type": "Other", "buyPrice": 500 },
+        { "name": "Tiger Bone Powder", "type": "Other", "buyPrice": 29162 },
+        { "name": "Magnesium Shavings", "type": "Other", "buyPrice": 22000 },
+        { "name": "Pangolin Scales", "type": "Other", "buyPrice": 167961 },
+        { "name": "Printing Paper", "type": "Other", "buyPrice": 75000 },
+        { "name": "Bo Staff", "type": "Weapon", "buyPrice": 500 },
+        { "name": "Blowgun", "type": "Weapon", "buyPrice": 2500 },
+        { "name": "SKS Carbine", "type": "Weapon", "buyPrice": 6500 },
+        { "name": "Katana", "type": "Weapon", "buyPrice": 16000 },
+        { "name": "Wushu Double Axes", "type": "Weapon", "buyPrice": 75000 },
+        { "name": "Twin Tiger Hooks", "type": "Weapon", "buyPrice": 50000 },
+        { "name": "Stick of Dynamite", "type": "Weapon", "buyPrice": 50000 },
+        { "name": "Qsz-92", "type": "Weapon", "buyPrice": 90000 },
+        { "name": "Guandao", "type": "Weapon", "buyPrice": 200000 },
+        { "name": "Construction Helmet", "type": "Armor", "buyPrice": 14000 }
       ]
     },
     {
@@ -97,7 +269,15 @@
       "ticketCost": 32000,
       "items": [
         { "name": "Camel Plushie", "type": "Plushie", "buyPrice": 14000 },
-        { "name": "Tribulus Omanense", "type": "Flower", "buyPrice": 6000 }
+        { "name": "Tribulus Omanense", "type": "Flower", "buyPrice": 6000 },
+        { "name": "Speed", "type": "Drug", "buyPrice": 627 },
+        { "name": "Vicodin", "type": "Drug", "buyPrice": 4911 },
+        { "name": "Opium", "type": "Drug", "buyPrice": 27069 },
+        { "name": "Ambergris Lump", "type": "Other", "buyPrice": 334469 },
+        { "name": "Natural Pearls", "type": "Other", "buyPrice": 92823 },
+        { "name": "Potassium Nitrate", "type": "Other", "buyPrice": 3800 },
+        { "name": "Sports Shades", "type": "Other", "buyPrice": 10000 },
+        { "name": "Proda Sunglasses", "type": "Other", "buyPrice": 100000 }
       ]
     },
     {
@@ -108,7 +288,26 @@
       "items": [
         { "name": "Lion Plushie", "type": "Plushie", "buyPrice": 400 },
         { "name": "African Violet", "type": "Flower", "buyPrice": 2000 },
-        { "name": "Xanax", "type": "Drug", "buyPrice": null }
+        { "name": "Xanax", "type": "Drug", "buyPrice": 741382 },
+        { "name": "Ketamine", "type": "Drug", "buyPrice": 5916 },
+        { "name": "Cannabis", "type": "Drug", "buyPrice": 1071 },
+        { "name": "Speed", "type": "Drug", "buyPrice": 4222 },
+        { "name": "Opium", "type": "Drug", "buyPrice": 28810 },
+        { "name": "Raw Ivory", "type": "Other", "buyPrice": 1809 },
+        { "name": "Uncut Diamonds", "type": "Other", "buyPrice": 211482 },
+        { "name": "Elephant Statue", "type": "Other", "buyPrice": 500 },
+        { "name": "Afro Comb", "type": "Other", "buyPrice": 50000 },
+        { "name": "Smoke Grenade", "type": "Weapon", "buyPrice": 20000 },
+        { "name": "Spear", "type": "Weapon", "buyPrice": 600 },
+        { "name": "Knuckle Dusters", "type": "Weapon", "buyPrice": 800 },
+        { "name": "Vektor CR-21", "type": "Weapon", "buyPrice": 7500 },
+        { "name": "Mag 7", "type": "Weapon", "buyPrice": 60000 },
+        { "name": "Combat Gloves", "type": "Armor", "buyPrice": 2100000 },
+        { "name": "Combat Pants", "type": "Armor", "buyPrice": 2950000 },
+        { "name": "Combat Boots", "type": "Armor", "buyPrice": 2400000 },
+        { "name": "Combat Helmet", "type": "Armor", "buyPrice": 3100000 },
+        { "name": "Combat Vest", "type": "Armor", "buyPrice": 3500000 },
+        { "name": "Quartzite Point", "type": "Artifact", "buyPrice": 123922 }
       ]
     }
   ]

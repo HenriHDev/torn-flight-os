@@ -175,3 +175,43 @@ struct CountdownChip: View {
         }
     }
 }
+
+// MARK: - App version (shown on the splash screen)
+
+enum AppVersion {
+    static var display: String {
+        (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "2.1"
+    }
+    static var build: String {
+        (Bundle.main.infoDictionary?["CFBundleVersion"] as? String) ?? "2"
+    }
+}
+
+// MARK: - Keyboard management
+
+extension UIApplication {
+    func matrixEndEditing() {
+        sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+    }
+}
+
+/// A DONE button above the keyboard so number pads can always be dismissed.
+struct MatrixKeyboardToolbar: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .toolbar {
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("DONE") {
+                        UIApplication.shared.matrixEndEditing()
+                    }
+                    .font(.mono(12, .bold))
+                    .foregroundStyle(Color.mxGreen)
+                }
+            }
+    }
+}
+
+extension View {
+    func matrixKeyboardToolbar() -> some View { modifier(MatrixKeyboardToolbar()) }
+}

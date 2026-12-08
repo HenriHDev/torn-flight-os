@@ -3,6 +3,7 @@ import SwiftUI
 struct ContentView: View {
     @EnvironmentObject var state: AppState
     @Environment(\.scenePhase) private var scenePhase
+    @State private var showSplash = true
 
     var body: some View {
         ZStack {
@@ -43,9 +44,20 @@ struct ContentView: View {
                 LockScreenView()
                     .transition(.opacity)
             }
+
+            // Versioned Matrix splash — shows first on every cold launch
+            if showSplash {
+                SplashView()
+                    .transition(.opacity)
+            }
         }
         .animation(.easeInOut(duration: 0.25), value: state.isLocked)
         .animation(.easeInOut(duration: 0.15), value: scenePhase)
+        .animation(.easeInOut(duration: 0.4), value: showSplash)
+        .task {
+            try? await Task.sleep(nanoseconds: 2_300_000_000)
+            withAnimation(.easeInOut(duration: 0.4)) { showSplash = false }
+        }
         .alert("SYSTEM MESSAGE", isPresented: Binding(
             get: { state.errorMessage != nil },
             set: { if !$0 { state.errorMessage = nil } }

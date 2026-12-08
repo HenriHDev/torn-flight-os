@@ -219,18 +219,20 @@ struct CountryDetailView: View {
                 Text(p.item.name.uppercased())
                     .font(.mono(11, .bold))
                     .foregroundStyle(Color.mxGreen)
-                Text("\(p.item.type.uppercased())\(p.item.buyPrice == nil ? " · PRICE NOT SET" : "")")
+                Text("\(p.item.type.uppercased())\(p.item.buyPrice == nil ? " · TAP TO SET BUY PRICE" : "")")
                     .font(.mono(8))
-                    .foregroundStyle(Color.mxGreenDim)
+                    .foregroundStyle(p.item.buyPrice == nil ? Color.mxWarn : Color.mxGreenDim)
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 2) {
                 if let profit = p.profitEach(feePercent: state.settings.marketFeePercent) {
-                    Text("+ " + formatMoney(profit))
+                    Text((profit >= 0 ? "+ " : "- ") + formatMoney(abs(profit)))
                         .font(.mono(11, .bold))
                         .foregroundStyle(profit > 0 ? Color.mxGreen : Color.mxDanger)
                 } else {
-                    Text("—").font(.mono(11)).foregroundStyle(Color.mxGreenDim)
+                    Text("SET PRICE")
+                        .font(.mono(9, .bold))
+                        .foregroundStyle(Color.mxWarn)
                 }
                 Text("MKT " + (p.marketValue.map { formatMoney($0) } ?? "?"))
                     .font(.mono(8))
@@ -366,15 +368,20 @@ struct ItemDetailSheet: View {
                     }
                 }
 
-                Section("EDIT") {
+                Section {
                     TextField("Name (exact Torn item name)", text: $name)
                         .autocorrectionDisabled()
                         .foregroundStyle(Color.mxGreen)
                     TextField("Type", text: $type)
                         .foregroundStyle(Color.mxGreen)
-                    TextField("Abroad buy price (optional)", text: $priceText)
+                    TextField("Abroad buy price", text: $priceText)
                         .keyboardType(.numberPad)
                         .foregroundStyle(Color.mxGreen)
+                } header: {
+                    Text("EDIT")
+                } footer: {
+                    Text("UNPRICED ITEMS ARE SKIPPED BY THE LOAD OPTIMIZER — SET A BUY PRICE TO INCLUDE THEM IN PROFIT RANKINGS. TAP DONE ABOVE THE KEYBOARD WHEN FINISHED.")
+                        .font(.mono(8))
                 }
 
                 Section {
@@ -398,6 +405,8 @@ struct ItemDetailSheet: View {
                 }
             }
             .scrollContentBackground(.hidden)
+            .scrollDismissesKeyboard(.interactively)
+            .matrixKeyboardToolbar()
             .background(Color.black.ignoresSafeArea())
             .navigationTitle(item == nil ? "ADD ITEM" : item!.name.uppercased())
             .toolbar {

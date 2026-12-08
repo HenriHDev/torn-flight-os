@@ -5,6 +5,7 @@ struct SettingsView: View {
     @EnvironmentObject var state: AppState
 
     @State private var keyDraft = ""
+    @State private var feeDraft = "5"
     @State private var notifStatus: UNAuthorizationStatus = .notDetermined
     @State private var confirmWipe = false
 
@@ -17,7 +18,7 @@ struct SettingsView: View {
                         .textInputAutocapitalization(.never)
                         .foregroundStyle(Color.mxGreen)
                     Button {
-                        Task { await saveAndTest() }
+                        Task { await state.saveAndTestKey(keyDraft) }
                     } label: {
                         Text("> SAVE & TEST KEY")
                             .font(.mono(12, .bold))
@@ -54,15 +55,24 @@ struct SettingsView: View {
                             .font(.mono(11))
                             .foregroundStyle(Color.mxGreen)
                         Spacer()
-                        TextField("5", value: $state.settings.marketFeePercent, format: .number)
+                        TextField("0", text: $feeDraft)
                             .keyboardType(.decimalPad)
                             .multilineTextAlignment(.trailing)
                             .frame(width: 55)
                             .foregroundStyle(Color.mxGreen)
+                            .onChange(of: feeDraft) { newValue in
+                                // Accept "0", "0.5", "5" — clamp to 0...100.
+                                let cleaned = newValue.replacingOccurrences(of: ",", with: ".")
+                                let value = Double(cleaned) ?? 0
+                                state.settings.marketFeePercent = min(100, max(0, value))
+                            }
                         Text("%").foregroundStyle(Color.mxGreenDim).font(.mono(11))
                     }
                 } header: {
                     TerminalHeader(text: "travel setup")
+                } footer: {
+                    Text("0% IS VALID (NO FEE). TAP DONE ABOVE THE KEYBOARD WHEN FINISHED.")
+                        .font(.mono(8))
                 }
 
                 Section {
@@ -128,17 +138,19 @@ struct SettingsView: View {
                 } header: {
                     TerminalHeader(text: "data")
                 } footer: {
-                    Text("PRICE + NETWORTH HISTORY IS LOGGED LOCALLY FOR THE GRAPHS (CAPPED AT 150 SAMPLES PER ITEM). PURGING WIPES EVERYTHING INCLUDING THE API KEY.")
+                    Text("PRICE + NETWORTH HISTORY IS LOGGED LOCALLY FOR THE GRAPHS (CAPPED AT 150 SAMPLES PER ITEM). RESET CATALOG RESTORES THE 220+ WIKI ITEMS WITH DEFAULT PRICES. PURGING WIPES EVERYTHING INCLUDING THE API KEY.")
                         .font(.mono(8))
                 }
 
                 Section {
-                    Text("FLIGHT//OS 2.0 :: TORN FLIGHT & REMINDER CONSOLE\nUNOFFICIAL FAN TOOL. NOT AFFILIATED WITH TORN CITY.\nFLIGHT DATA: TORN WIKI (NOV 2026). RESTOCKS: 15-MIN TICKS.")
+                    Text("FLIGHT//OS \(AppVersion.display) :: TORN FLIGHT & REMINDER CONSOLE\nUNOFFICIAL FAN TOOL. NOT AFFILIATED WITH TORN CITY.\nITEM + FLIGHT DATA: TORN WIKI / TRAVEL FEEDS (DEC 2026). RESTOCKS: 15-MIN TICKS.")
                         .font(.mono(8))
                         .foregroundStyle(Color.mxGreenDim)
                 }
             }
             .scrollContentBackground(.hidden)
+            .scrollDismissesKeyboard(.interactively)
+            .matrixKeyboardToolbar()
             .background(Color.black.ignoresSafeArea())
             .navigationTitle("CONFIG")
             .confirmationDialog("PURGE ALL LOCAL DATA?", isPresented: $confirmWipe, titleVisibility: .visible) {
@@ -152,6 +164,10 @@ struct SettingsView: View {
             }
             .onAppear {
                 keyDraft = KeychainStore.load() ?? ""
+                if feeDraft == "5" {
+                    let fee = state.settings.marketFeePercent
+                    feeDraft = fee == fee.rounded() ? String(Int(fee)) : String(fee)
+                }
                 Task { await refreshNotifStatus() }
             }
         }
@@ -163,16 +179,6 @@ struct SettingsView: View {
         case .denied: return "OFFLINE — ENABLE IN IOS SETTINGS"
         default: return "NOT SET"
         }
-    }
-
-    private func saveAndTest() async {
-        let key = keyDraft.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !key.isEmpty else {
-            state.errorMessage = "Enter your Torn API key first."
-            return
-        }
-        state.saveAPIKey(key)
-        await state.testKey(key)
     }
 
     private func refreshNotifStatus() async {
